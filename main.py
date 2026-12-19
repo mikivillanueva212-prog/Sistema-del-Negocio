@@ -1,4 +1,4 @@
-# ==========================================================
+ # ==========================================================
 # SISTEMA DE CONTROL DE VENTAS E INVENTARIO PARA UN PEQUENO NEGOCIO
 # Programa de consola con programacion orientada a objetos
 # ==========================================================
@@ -33,6 +33,9 @@ class SistemaNegocio:
             return False
         if costo <= 0 or precio <= 0:
             print("Error: el costo y el precio deben ser mayores que 0.")
+            return False
+        if stock <= 0:
+            print("Error: el stock inicial debe ser mayor que 0.")
             return False
         producto = Producto(nombre.strip(), costo, precio, stock)
         self.productos.append(producto)
@@ -253,9 +256,15 @@ while True:
             nombre = input("\nNombre del producto: ")
             if nombre.strip() == "":
                 break
+            if negocio.buscar_producto(nombre) is not None:
+                print(f"Error: ya existe el producto '{nombre.strip()}'.")
+                continue
             costo = leer_decimal("Costo unitario (Bs): ")
             precio = leer_decimal("Precio de venta (Bs): ")
             stock = leer_entero("Stock inicial: ")
+            while stock <= 0:
+                print("Error: el stock inicial debe ser mayor que 0.")
+                stock = leer_entero("Stock inicial: ")
             if negocio.agregar_producto(nombre, costo, precio, stock):
                 print(f"Producto '{nombre.strip()}' agregado correctamente.")
     elif opcion == "2":
