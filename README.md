@@ -136,4 +136,4 @@ En el ejemplo se ve la regla que no se permite: al intentar vender 100 unidades 
 
 ## Autor
 
-Miguel
+Jose Miguel Villaneuva Quispe
